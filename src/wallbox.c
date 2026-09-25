@@ -82,7 +82,7 @@ void ev_handler_wallbox(struct mg_connection *nc, int ev, void *ev_data) {
         // we set it manually. A bit low level, but it works.
         // https://github.com/cesanta/mongoose/discussions/3124
         nc->rem.port = mg_htons(WALLBOX_API_PORT);
-        mg_aton(mg_str(config->wallbox_ip), (struct mg_addr *)nc->rem.ip);
+        mg_aton(mg_str(config->wallbox_ip), (struct mg_addr *)nc->rem.addr.ip);
         // Send initial request
         KEBACC_LOG_DEBUG("Wallbox: Sending \"i\"");
         mg_send(nc, "i", 1);
